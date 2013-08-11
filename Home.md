@@ -41,16 +41,14 @@ Disclaimers
 
 ***
 
-   
-
-   
 
 Status report
 -------------
 
-**These mirror repositories are not yet automated.**
+  * 2013-08-11: These repositories are now being mirrored. The mirror machines will be kept secret for the time being.
+    * Instructions on how to use OpenShift for mirroring the repositories will be up ASAP.
 
-  
+
 How to recreate this mirror project
 -----------------------------------
 
@@ -63,6 +61,6 @@ For those who wish to replicate the mirrors created here, this is the outline of
 
 For updating the local and remote mirrors later on:
 
-  1. For updating the local mirrors: [pushAllRepos.sh](https://github.com/Unofficial-Extend-Project-Mirror/scripts/blob/master/pushAllRepos.sh)
+  1. For updating the local mirrors: [pullAllRepos.sh](https://github.com/Unofficial-Extend-Project-Mirror/scripts/blob/master/pullAllRepos.sh)
 
-  2. For then uploading the the mirrors at Github: [pullAllRepos.sh](https://github.com/Unofficial-Extend-Project-Mirror/scripts/blob/master/pullAllRepos.sh)
+  2. For then uploading the mirrors at Github: [pushAllRepos.sh](https://github.com/Unofficial-Extend-Project-Mirror/scripts/blob/master/pushAllRepos.sh)
