@@ -232,11 +232,12 @@ Locally then upload
 -------------------
 Steps:
 
-  1. From inside the folder where you have the local clone of the `scripts` repository (step 9.b from section [On OpenShift](Using-OpenShift-gears-as-a-git-SVN-mirroring-machines#on-openshift)), run all of the commands from the file [Extend-clonings.txt](https://raw.github.com/Unofficial-Extend-Project-Mirror/scripts/master/Extend-clonings.txt); and also run the script `pullAllRepos.sh`, for making sure everything is well packed before uploading. For example:
+  1. From inside the folder where you have the local clone of the `scripts` repository (step 9.b from section [On OpenShift](Using-OpenShift-gears-as-a-git-SVN-mirroring-machines#on-openshift)), run all of the commands from the file [Extend-clonings.txt](https://raw.github.com/Unofficial-Extend-Project-Mirror/scripts/master/Extend-clonings.txt); and also run the script `pullAllRepos.sh`, for making sure everything is well packed before uploading, as well as `associateReposToGithub.sh` for associating to the mirror project. For example:
 ```
 cd ~/OpenShift/scripts
 bash Extend-clonings.txt
 ./pullAllRepos.sh
+./associateReposToGithub.sh
 ```
 
   2. Once the local mirrors are complete and the repositories are assigned to each machine folder (see the last lines of the file [Extend-clonings.txt](https://raw.github.com/Unofficial-Extend-Project-Mirror/scripts/master/Extend-clonings.txt)), upload the repositories by running:
@@ -323,6 +324,9 @@ git svn clone svn://svn.code.sf.net/p/openfoam-extend/svn/trunk/Breeder_2.0/util
 
 #better make sure to do some garbage collection
 ./specialGarbageCollection.sh
+
+#Associate the repositories to the project at Github
+./associateReposToGithub.sh
 ```
 
   3. Log in from the first machine and log in to the second one:
@@ -348,6 +352,9 @@ git clone --mirror git://git.code.sf.net/p/openfoam-extend/DensityBasedTurbo ope
 git clone --mirror git://git.code.sf.net/p/openfoam-extend/OpenFOAM-1.6-ext openfoam-extend-OpenFOAM-1.6-ext.git
 git clone --mirror git://git.code.sf.net/p/openfoam-extend/ShipHydroSIG openfoam-extend-ShipHydroSIG.git
 git clone --mirror git://git.code.sf.net/p/openfoam-extend/UsbStickCreation openfoam-extend-UsbStickCreation.git
+
+#Associate the repositories to the project at Github
+./associateReposToGithub.sh
 ```
 
   5. Exit the second machine and it's all ready to go!
