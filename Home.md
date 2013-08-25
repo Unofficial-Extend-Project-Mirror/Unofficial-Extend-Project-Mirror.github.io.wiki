@@ -46,7 +46,7 @@ Status report
 -------------
 
   * 2013-08-11: These repositories are now being mirrored. The mirror machines will be kept secret for the time being.
-    * Instructions on how to use OpenShift for mirroring the repositories are here: [Using OpenShift gears as a git SVN mirroring machines](Using OpenShift gears as a git SVN mirroring machines)
+    * Instructions on how to use OpenShift for mirroring the repositories are here: [Using OpenShift gears as a git SVN mirroring machines](wiki/Using OpenShift gears as a git SVN mirroring machines)
 
 
 How to recreate this mirror project
@@ -58,7 +58,7 @@ For those who wish to replicate the mirrors created here, this is the outline of
 
   2. Then the following script was used for hooking up the local clones of the repositories to the repositories (manually) created at Github: [associateReposToGithub.sh](https://github.com/Unofficial-Extend-Project-Mirror/scripts/blob/master/associateReposToGithub.sh)
 
-  3. The full instructions on how to rely on OpenShift for keeping the repositories in sync are given here: [Using OpenShift gears as a git SVN mirroring machines](Using OpenShift gears as a git SVN mirroring machines)
+  3. The full instructions on how to rely on OpenShift for keeping the repositories in sync are given here: [Using OpenShift gears as a git SVN mirroring machines](wiki/Using OpenShift gears as a git SVN mirroring machines)
 
 For updating the local and remote mirrors later on:
 
