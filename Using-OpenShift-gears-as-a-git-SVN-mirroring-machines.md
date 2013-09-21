@@ -142,6 +142,7 @@ cd ..
 #Create SSH access for GitHub, along with a key that you will need later on
 mkdir .ssh
 ssh-keyscan -H github.com > .ssh/known_hosts
+for a in $(seq 128 131); do   ssh-keyscan -H 192.30.252.$a >> .ssh/known_hosts ; done
 ssh-keyscan -H 204.232.175.90 >> .ssh/known_hosts
 ssh-keygen -t rsa -N "" -f ${OPENSHIFT_DATA_DIR}.ssh/id_rsa
 
