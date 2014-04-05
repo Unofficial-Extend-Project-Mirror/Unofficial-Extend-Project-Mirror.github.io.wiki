@@ -82,6 +82,7 @@ These are the repositories currently provided by this mirroring project:
  * Git repositories:
    * [openfoam-extend-DensityBasedTurbo](https://github.com/Unofficial-Extend-Project-Mirror/openfoam-extend-DensityBasedTurbo)
    * [openfoam-extend-OpenFOAM-1.6-ext](https://github.com/Unofficial-Extend-Project-Mirror/openfoam-extend-OpenFOAM-1.6-ext)
+   * [openfoam-extend-foam-extend-3.0](https://github.com/Unofficial-Extend-Project-Mirror/openfoam-extend-foam-extend-3.0)
    * [openfoam-extend-ShipHydroSIG](https://github.com/Unofficial-Extend-Project-Mirror/openfoam-extend-ShipHydroSIG)
    * [openfoam-extend-UsbStickCreation](https://github.com/Unofficial-Extend-Project-Mirror/openfoam-extend-UsbStickCreation)
 
