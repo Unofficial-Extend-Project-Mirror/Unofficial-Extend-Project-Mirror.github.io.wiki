@@ -218,6 +218,16 @@ ctl_app restart --cart=python-2.6
     * This will make sure that the online site will redirect to the main project website, to avoid overloading even more those machines...
 
   11. Now comes the time to create the mirrors of the Git and SVN sites, which is discussed in the next section [Creating the mirrors](Using-OpenShift-gears-as-a-git-SVN-mirroring-machines#creating-the-mirrors).
+  
+  12. Another advantage to using the Python cartridge is that we can install whichever Python packages we may need. In this case, mirroring Mercurial repositories to git repositories, means that we need to install hg-git. To do, simply do these steps:
+
+    1. For installing hg-git:
+```
+easy_install hg-git
+```
+
+    2. Logout then log back in and it's ready to be used!
+
 
 
 Creating the mirrors
