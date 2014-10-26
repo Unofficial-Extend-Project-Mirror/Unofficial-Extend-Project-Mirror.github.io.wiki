@@ -6,18 +6,18 @@ This tutorial provides a summary list of instructions on how to use the scripts 
 Requirements
 ============
 
-For better or for worse, OpenShift does not provide Git+SVN support on their online servers, which we need for this project; they only support Git. Therefore, we need to upload our own binaries to get things going. Fortunately, they're using RHEL 6.4 (at least at the time of this writing), which means that we can rely on CentOS 6.4 to get the packages we need.
+For better or for worse, OpenShift does not provide Git+SVN support on their online servers, which we need for this project; they only support Git. Therefore, we need to upload our own binaries to get things going. Fortunately, they're using RHEL 6.5 (at least at the time of this writing), which means that we can rely on CentOS 6.5 to get the packages we need.
 
 References:
   * http://stackoverflow.com/a/9321723
   * http://my.itwnik.com/2012/05/simple-chroot-environment-on-centosrhel-with-yum/
   * http://www.cyberciti.biz/faq/yum-downloadonly-plugin/
 
-The following steps assume you have CentOS 6.4 in hand, either in a real or virtual machine:
+The following steps assume you have CentOS 6.5 in hand, either in a real or virtual machine:
 
   1. Create a local jail root (also as _root_) in `/opt/chroot` that will have a local installation of the files we need:
 ```
-rpm -i --root=/opt/chroot --nodeps http://mirror.centos.org/centos/6/os/x86_64/Packages/centos-release-6-4.el6.centos.10.x86_64.rpm
+rpm -i --root=/opt/chroot --nodeps http://mirror.centos.org/centos/6/os/x86_64/Packages/centos-release-6-5.el6.centos.11.1.x86_64.rpm
 ```
 
   2. Install the base packages that OpenShift probably has got installed on their servers:
@@ -149,7 +149,7 @@ ssh-keygen -t rsa -N "" -f ${OPENSHIFT_DATA_DIR}.ssh/id_rsa
 #Create the ".bash_profile" file that will be necessary for getting the shell using your package
 echo 'alias ll="ls -l"' >> .bash_profile
 echo 'export PERL5LIB=${OPENSHIFT_DATA_DIR}gitsvn2/usr/lib64/perl5/:${OPENSHIFT_DATA_DIR}gitsvn2/usr/lib64/perl5/vendor_perl:${OPENSHIFT_DATA_DIR}gitsvn2/usr/share/perl5/:${OPENSHIFT_DATA_DIR}gitsvn2/usr/share/perl5/vendor_perl/' >> .bash_profile
-echo 'export PATH=${OPENSHIFT_DATA_DIR}gitsvn2/usr/bin:${OPENSHIFT_DATA_DIR}gitsvn2/usr/libexec/git-core/:$PATH' >> .bash_profile
+echo 'export PATH=$PATH:${OPENSHIFT_DATA_DIR}gitsvn2/usr/bin:${OPENSHIFT_DATA_DIR}gitsvn2/usr/libexec/git-core/' >> .bash_profile
 echo 'export LD_LIBRARY_PATH=${OPENSHIFT_DATA_DIR}gitsvn2/usr/lib64/:$LD_LIBRARY_PATH' >> .bash_profile
 echo 'export GIT_SSH="${OPENSHIFT_DATA_DIR}/myssh"' >> .bash_profile
 
@@ -180,7 +180,6 @@ git branch --set-upstream-to=origin/master master
     a. Done directly online:
 ```
 cp pullPush ../repo/.openshift/cron/hourly/
-cp selfWakeUp ../repo/.openshift/cron/daily/
 
 #for restarting cron and getting it to use the scripts ASAP
 ctl_app restart --cart=cron-1.4
@@ -197,7 +196,6 @@ git clone https://github.com/Unofficial-Extend-Project-Mirror/scripts.git
 # for each machine, copy the scripts and 
 for machineRepo in unofficialextendmirror unofficialextendmirror2; do
   cp scripts/pullPush $machineRepo/.openshift/cron/hourly/
-  cp scripts/selfWakeUp $machineRepo/.openshift/cron/daily/
   cd $machineRepo
   git add .openshift/cron/hourly/* .openshift/cron/daily/*
   git commit -m "Added the scripts that keep things running."
@@ -219,14 +217,14 @@ ctl_app restart --cart=python-2.6
 
   11. Now comes the time to create the mirrors of the Git and SVN sites, which is discussed in the next section [Creating the mirrors](Using-OpenShift-gears-as-a-git-SVN-mirroring-machines#creating-the-mirrors).
   
-  12. Another advantage to using the Python cartridge is that we can install whichever Python packages we may need. In this case, mirroring Mercurial repositories to git repositories, means that we need to install hg-git. To do, simply do these steps:
-
-    1. For installing hg-git:
+  12. Another advantage to using the Python cartridge is that we can install whichever Python packages we may need. In this case, mirroring Mercurial repositories to git repositories, means that we need to install `mercurial`. To do, including using [git-remote-hg](https://github.com/felipec/git-remote-hg), simply do these steps:
 ```
-easy_install hg-git
+cd ${OPENSHIFT_DATA_DIR}gitsvn2/usr/bin
+easy_install mercurial
+wget https://raw.github.com/felipec/git-remote-hg/master/git-remote-hg -O git-remote-hg
+chmod +x git-remote-hg
 ```
 
-    2. Logout then log back in and it's ready to be used!
 
 
 
@@ -380,3 +378,5 @@ The following examples are the links for the respective log list and RSS feed wi
   * http://unofficialextendmirror2-yourusername.rhcloud.com/static/rss.xml
 
 During a day, the repositories will be updated once every 2-3 hours. The full output of the updates will be placed in the log file for the day. Once the day is over, the old log is compressed with `gzip` to save space and the respective link is updated.
+
+If you do not have a Bronze account in OpenShift, you'll need to monitor the RSS feeds once every 24h to maintain the VM up and running.

@@ -100,6 +100,7 @@ Status report
   * 2013-12-28: Added links to all of the mirrored repositories provided by this project.
   * 2014-05-04: Added link for the mirrored Mercurial repository of swak4Foam and instructions on how to setup hg-git.
   * 2014-06-21: Added mirror for "foam-extend 3.1" and improved scripts for 'ghosting' files in SVN mirror folder, therefore saving tons on space quota.
+  * 2014-10-26: Changed the way we mirror the Mercurial repository of the development repository for swak4Foam and updated instructions on how to setup with `git-remote-hg`.
 
 
 How to recreate this mirror project
