@@ -84,6 +84,7 @@ These are the repositories currently provided by this mirroring project:
    * [openfoam-extend-OpenFOAM-1.6-ext](https://github.com/Unofficial-Extend-Project-Mirror/openfoam-extend-OpenFOAM-1.6-ext)
    * [openfoam-extend-foam-extend-3.0](https://github.com/Unofficial-Extend-Project-Mirror/openfoam-extend-foam-extend-3.0)
    * [openfoam-extend-foam-extend-3.1](https://github.com/Unofficial-Extend-Project-Mirror/openfoam-extend-foam-extend-3.1)
+   * [foam-extend-foam-extend-3.2](https://github.com/Unofficial-Extend-Project-Mirror/foam-extend-foam-extend-3.2)
    * [openfoam-extend-ShipHydroSIG](https://github.com/Unofficial-Extend-Project-Mirror/openfoam-extend-ShipHydroSIG)
    * [openfoam-extend-UsbStickCreation](https://github.com/Unofficial-Extend-Project-Mirror/openfoam-extend-UsbStickCreation)
 
@@ -101,6 +102,7 @@ Status report
   * 2014-05-04: Added link for the mirrored Mercurial repository of swak4Foam and instructions on how to setup hg-git.
   * 2014-06-21: Added mirror for "foam-extend 3.1" and improved scripts for 'ghosting' files in SVN mirror folder, therefore saving tons on space quota.
   * 2014-10-26: Changed the way we mirror the Mercurial repository of the development repository for swak4Foam and updated instructions on how to setup with `git-remote-hg`.
+  * 2015-10-17: Added mirror for "foam-extend 3.2".
 
 
 How to recreate this mirror project
