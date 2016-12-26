@@ -42,9 +42,15 @@ The following steps assume you have CentOS 6.5 in hand, either in a real or virt
     for a in *.rpm; do rpm2cpio $a | cpio -idmv; done
     ```
 
-  5. Finally, get rid of the RPM files and package the contents of the current folder:
+  5. Finally, get rid of the RPM files, replace hardlinks with softlinks and package the contents of the current folder:
     ```
     rm *.rpm
+    find usr/libexec/git-core/ -samefile usr/libexec/git-core/git | \
+        grep -ve "git$" | while read line
+        do
+            rm $line
+            ln -s git $line
+        done
     tar -cjf gitsvn2.tar.bz2 *
     ```
 
