@@ -3,13 +3,13 @@ Welcome to the Unofficial-Extend-Project-Mirror project
 
 Table of Contents:
 
-  * [About this project](wiki#about-this-project)
-  * [License](wiki#license)
-  * [Contacts](wiki#contacts)
-  * [Disclaimers](wiki#disclaimers)
-  * [Repositories currently provided](wiki#repositories-currently-provided)
-  * [Status report](wiki#status-report)
-  * [How to recreate this mirror project](wiki#how-to-recreate-this-mirror-project)
+  * [About this project](#about-this-project)
+  * [License](#license)
+  * [Contacts](#contacts)
+  * [Disclaimers](#disclaimers)
+  * [Repositories currently provided](#repositories-currently-provided)
+  * [Status report](#status-report)
+  * [How to recreate this mirror project](#how-to-recreate-this-mirror-project)
 
 About this project
 ------------------
