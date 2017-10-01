@@ -28,7 +28,7 @@ Contacts
 
 For contacting the people at the foam-extend, please go to their pages:
 
-  * [foam-foam-extend](http://foam-extend.org)
+  * [foam-extend](http://foam-extend.org)
   * [OpenFOAM extensions @ SourceForge.net](http://sourceforge.net/projects/openfoam-extend/)
 
 As for this project [Unofficial-Extend-Project-Mirror](http://unofficial-extend-project-mirror.github.io/) - for reporting problems, inconsistencies, or even to request that certain repository is mirrored, please use the following issue tracker: https://github.com/Unofficial-Extend-Project-Mirror/scripts/issues
