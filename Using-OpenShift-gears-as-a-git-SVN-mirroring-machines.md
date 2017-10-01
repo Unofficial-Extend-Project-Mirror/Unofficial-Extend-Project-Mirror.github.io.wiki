@@ -3,10 +3,19 @@ Summary instructions
 
 This tutorial provides a summary list of instructions on how to use the scripts for this project  [Unofficial-Extend-Project-Mirror](https://github.com/Unofficial-Extend-Project-Mirror/scripts) on [OpenShift](https://www.openshift.com/)'s gears.
 
+**Warning**: There instructions were created for OpenShift v2, which ended on the 30th of September 2017. Upgrading to OpenShift v3 proved to be fairly cumbersome, mostly because:
+
+    * they only provide 1GB for the free account;
+    * it's fairly more complex to set things up;
+    * it's not possible to run cron jobs, according to the description.
+
+Therefore, these instructions are left here as a future reference. This mirroring strategy will be revised soon and rely instead on some sort of VPS service...
+
+
 Requirements
 ============
 
-For better or for worse, OpenShift does not provide Git+SVN support on their online servers, which we need for this project; they only support Git. Therefore, we need to upload our own binaries to get things going. Fortunately, they're using RHEL 6.5 (at least at the time of this writing), which means that we can rely on CentOS 6.5 to get the packages we need.
+For better or for worse, OpenShift v2 does not provide Git+SVN support on their online servers, which we need for this project; they only support Git. Therefore, we need to upload our own binaries to get things going. Fortunately, they're using RHEL 6.5 (at least at the time of this writing), which means that we can rely on CentOS 6.5 to get the packages we need.
 
 References:
   * http://stackoverflow.com/a/9321723
@@ -20,7 +29,7 @@ The following steps assume you have CentOS 6.5 in hand, either in a real or virt
     rpm -i --root=/opt/chroot --nodeps http://mirror.centos.org/centos/6/os/x86_64/Packages/centos-release-6-5.el6.centos.11.1.x86_64.rpm
     ```
 
-  2. Install the base packages that OpenShift probably has got installed on their servers:
+  2. Install the base packages that OpenShift v2 probably has got installed on their servers:
     ```
     yum --installroot=/opt/chroot install -y yum
     yum --installroot=/opt/chroot groupinstall "Web Server"
@@ -54,17 +63,18 @@ The following steps assume you have CentOS 6.5 in hand, either in a real or virt
     tar -cjf gitsvn2.tar.bz2 *
     ```
 
-      * The choice of the name `gitsvn2.tar.bz2` is simply because it's what I used. Keep this file handy for when you want to upload it to the machines on OpenShift.
+      * The choice of the name `gitsvn2.tar.bz2` is simply because it's what I used. Keep this file handy for when you want to upload it to the machines on OpenShift v2.
 
 
 
-On OpenShift
-============
+On OpenShift v2
+===============
 
 Steps:
 
-  1. Create your own account at [OpenShift](https://www.openshift.com/).
-    * Note: You get 3 gears for free and 2 will be needed for maintaining all of the current mirrored repositories.
+  1. Create your own account at [OpenShift](https://www.openshift.com/) (**see warning at the top of this page**).
+
+      * Note: You get 3 gears for free and 2 will be needed for maintaining all of the current mirrored repositories.
 
   2. Get the RedHat OpenShift tools onto your Linux box. I used Ubuntu, so the commands were as follows:
     ```

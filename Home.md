@@ -14,7 +14,7 @@ Table of Contents:
 About this project
 ------------------
 
-This project unofficially mirrors the source code repositories considered most important from [Extend Project](http://www.extend-project.de/)'s [Git](http://sourceforge.net/p/openfoam-extend/_list/git) and [SVN](http://sourceforge.net/p/openfoam-extend/svn/HEAD/tree/) repositories.
+This project unofficially mirrors the source code repositories considered most important from [foam-extend](http://foam-extend.org)'s [Git](http://sourceforge.net/p/openfoam-extend/_list/git) and [SVN](http://sourceforge.net/p/openfoam-extend/svn/HEAD/tree/) repositories.
 
 This has been created as an independent effort, in an attempt to avoid future situations as the one that occurred for the first part of 2013: [thread "OF 1.6-ext Repository offline?", post #2 at CFD-Online.com/Forums](http://www.cfd-online.com/Forums/openfoam-installation/111630-1-6-ext-repository-offline.html#post401396)
 
@@ -26,9 +26,9 @@ The license for all of the source code provided in these mirrored repositories i
 Contacts
 --------
 
-For contacting the people at the Extend Project, please go to their pages:
+For contacting the people at the foam-extend, please go to their pages:
 
-  * [The OpenFOAM® Extend Project website](http://www.extend-project.de/)
+  * [foam-foam-extend](http://foam-extend.org)
   * [OpenFOAM extensions @ SourceForge.net](http://sourceforge.net/projects/openfoam-extend/)
 
 As for this project [Unofficial-Extend-Project-Mirror](http://unofficial-extend-project-mirror.github.io/) - for reporting problems, inconsistencies, or even to request that certain repository is mirrored, please use the following issue tracker: https://github.com/Unofficial-Extend-Project-Mirror/scripts/issues
@@ -37,7 +37,7 @@ Disclaimers
 -----------
 
   * This offering is not approved or endorsed by OpenCFD Limited, the producer of the OpenFOAM software and owner of the OPENFOAM®  and OpenCFD®  trade marks.
-  * This effort for mirroring the repositories at the [OpenFOAM extensions @ SourceForge.net](http://sourceforge.net/projects/openfoam-extend/) has not (yet) been endorsed by the administrators of the [Extend Project](http://www.extend-project.de/).
+  * This effort for mirroring the repositories at the [OpenFOAM extensions @ SourceForge.net](http://sourceforge.net/projects/openfoam-extend/) has not (yet) been endorsed by the administrators of the [foam-extend](http://foam-extend.org).
   * All rights reserved to the original authors of the provided sources codes.
 
 ***
@@ -105,6 +105,7 @@ Status report
   * 2014-10-26: Changed the way we mirror the Mercurial repository of the development repository for swak4Foam and updated instructions on how to setup with `git-remote-hg`.
   * 2015-10-17: Added mirror for "foam-extend 3.2".
   * 2016-12-26: Added mirror for "foam-extend 4.0".
+  * 2017-10-01: OpenShift v2 was discontinued by RedHat and OpenShift v3 is too complicated and only offers 1 gear.
 
 
 How to recreate this mirror project
